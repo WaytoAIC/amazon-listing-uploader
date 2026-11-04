@@ -1,0 +1,17 @@
+{
+ "_说明": "卖家 SKU 的品类码:产品类型 → 3 位大写字母。一经用于建品不得改。",
+ "ART_MEDIA_PAPER": "PAP",
+ "CARRIER_BAG_CASE": "BAG",
+ "DECORATIVE_MAGNET": "MAG",
+ "DRILL_BITS": "DRL",
+ "GIFT_WRAP": "GFT",
+ "HANDRAIL": "RAL",
+ "HARDWARE_TUBING": "TUB",
+ "KEYCHAIN": "KEY",
+ "KITCHEN": "KIT",
+ "PEST_CONTROL_DEVICE": "PST",
+ "SLEEP_MASK": "MSK",
+ "SPRAY_BOTTLE": "SPR",
+ "STORAGE_HOOK": "HOK",
+ "TABLECLOTH": "TBR"
+}

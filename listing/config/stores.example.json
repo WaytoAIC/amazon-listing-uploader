@@ -1,0 +1,17 @@
+{
+ "my-store": {
+  "brand": "YourBrand",
+  "brands": [
+   "YourBrand"
+  ],
+  "site": "US",
+  "marketplace_id": "ATVPDKIKX0DER",
+  "manufacturer": "YourBrand",
+  "country_of_origin": "CN",
+  "fulfillment": [
+   "DEFAULT",
+   "AMAZON_NA"
+  ],
+  "gtin_exemption": false
+ }
+}

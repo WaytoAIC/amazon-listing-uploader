@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+runs/
+batches/
+listing/config/stores.json
+listing/config/stores_learned.json
+listing/config/stores_detected.json
+listing/producttype/cache/
+*.env
+spapi.json

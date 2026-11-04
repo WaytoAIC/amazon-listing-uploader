@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "title": "listing_input — 自动上架模块输入契约(主系统→listing/ 的唯一交接面)",
+  "type": "object",
+  "required": [
+    "product_id",
+    "sku",
+    "store",
+    "product_type",
+    "identity",
+    "content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "description": "你自己的产品编号"
+    },
+    "sku": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "自营卖家 SKU(店铺内唯一)"
+    },
+    "store": {
+      "type": "object",
+      "required": [
+        "name",
+        "marketplace_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "紫鸟店铺名,精确同名"
+        },
+        "marketplace_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{13,14}$"
+        }
+      }
+    },
+    "product_type": {
+      "type": "string",
+      "description": "亚马逊产品类型代码,如 SPRAY_BOTTLE"
+    },
+    "requirements": {
+      "enum": [
+        "LISTING",
+        "LISTING_PRODUCT_ONLY",
+        "LISTING_OFFER_ONLY"
+      ],
+      "default": "LISTING"
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "brand",
+        "item_type_keyword"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "brand": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "manufacturer": {
+          "type": "string"
+        },
+        "item_type_keyword": {
+          "type": "string"
+        },
+        "gtin_exemption": {
+          "type": "boolean"
+        },
+        "external_id": {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "upc",
+                "ean",
+                "gtin"
+              ]
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        },
+        "model_number": {
+          "type": "string"
+        },
+        "merchant_suggested_asin": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "model_name": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "required": [
+        "title",
+        "bullets",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "highlights": {
+          "type": "string",
+          "maxLength": 125
+        },
+        "bullets": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "maxLength": 700
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "search_terms": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "source": {
+          "type": "string",
+          "description": "内容出处(档案/草稿文件/生成器版本)"
+        }
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "description": "按亚马逊属性名直译的物性段",
+      "properties": {
+        "material": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string"
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "scent": {
+          "type": "string"
+        },
+        "bottle_type": {
+          "type": "string"
+        },
+        "special_feature": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "item_package_quantity": {
+          "type": "integer"
+        },
+        "number_of_items": {
+          "type": "integer"
+        },
+        "number_of_packs": {
+          "type": "integer"
+        },
+        "unit_count": {
+          "type": "number"
+        },
+        "capacity": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          }
+        },
+        "included_components": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "item_width_height": {
+          "type": "object",
+          "required": [
+            "width",
+            "height",
+            "unit"
+          ],
+          "properties": {
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "unit": {
+              "enum": [
+                "centimeters",
+                "inches",
+                "millimeters"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "country_of_origin": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "dg_hz_regulation": {
+          "enum": [
+            "not_applicable",
+            "ghs",
+            "storage",
+            "transportation",
+            "waste",
+            "other",
+            "unknown"
+          ]
+        },
+        "batteries_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "images": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "main": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "others": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        },
+        "ai_temporary": {
+          "type": "boolean",
+          "description": "AI 临时图:只解除压制,不得开售,实拍到货必须替换"
+        }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skip_offer": {
+          "type": "boolean"
+        },
+        "condition": {
+          "enum": [
+            "new_new"
+          ]
+        },
+        "price": {
+          "type": "number"
+        },
+        "currency": {
+          "enum": [
+            "USD"
+          ]
+        },
+        "list_price": {
+          "type": "number"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fulfillment_channel_code": {
+          "enum": [
+            "DEFAULT",
+            "AMAZON_NA"
+          ]
+        },
+        "merchant_shipping_group": {
+          "type": "string",
+          "description": "运费模板 id(店铺专属,取 schema merchant_shipping_group.enum;示例店"
+        }
+      }
+    },
+    "package": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weight": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "enum": [
+                "grams",
+                "kilograms",
+                "ounces",
+                "pounds"
+              ]
+            }
+          }
+        },
+        "dimensions": {
+          "type": "object",
+          "required": [
+            "length",
+            "width",
+            "height",
+            "unit"
+          ],
+          "properties": {
+            "length": {
+              "type": "number"
+            },
+            "width": {
+              "type": "number"
+            },
+            "height": {
+              "type": "number"
+            },
+            "unit": {
+              "enum": [
+                "centimeters",
+                "inches",
+                "millimeters"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "raw_attributes": {
+      "type": "object",
+      "description": "专家口:亚马逊原生属性,原样覆盖映射结果"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "object",
+      "description": "置信账:属性名(另有 product_type)→ {layer: T0店铺常量|T1事实|T2文案|T3对标借用|T4AI推断/估算|T4d AI申报默认, source 解析器来源, note?}。填充时每个命中都写,覆盖率应为 100%。",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "layer"
+        ],
+        "properties": {
+          "layer": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

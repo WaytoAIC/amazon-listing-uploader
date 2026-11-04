@@ -1,0 +1,75 @@
+{
+ "product_id": "DEMO-0001",
+ "sku": "US-SPR-2P-D001",
+ "store": {
+  "name": "my-store",
+  "marketplace_id": "ATVPDKIKX0DER"
+ },
+ "product_type": "SPRAY_BOTTLE",
+ "identity": {
+  "brand": "ExampleBrand",
+  "item_type_keyword": "spray bottle",
+  "external_id": {
+   "type": "upc",
+   "value": "012345678905"
+  },
+  "model_number": "EX-SPR-2",
+  "model_name": "Example Mist 100ml"
+ },
+ "content": {
+  "title": "Example Brand Glass Spray Bottle 100ml, 2 Pack",
+  "description": "Two refillable glass spray bottles for everyday use.",
+  "search_terms": "glass mist bottle refillable",
+  "bullets": [
+   "Fine mist nozzle for even coverage.",
+   "Refillable glass body for daily use.",
+   "Includes two bottles for home and travel."
+  ],
+  "source": "csv:sample_upload.csv"
+ },
+ "attributes": {
+  "material": "Glass",
+  "color": "Clear",
+  "size": "100ml, 2 Pack",
+  "number_of_items": 2,
+  "item_package_quantity": 2,
+  "unit_count": 2.0,
+  "included_components": [
+   "2 x 100ml Glass Spray Bottle"
+  ],
+  "capacity": {
+   "value": 100.0,
+   "unit": "milliliters"
+  },
+  "item_width_height": {
+   "width": 2.0,
+   "height": 6.0,
+   "unit": "inches"
+  }
+ },
+ "package": {
+  "weight": {
+   "value": 0.8,
+   "unit": "pounds"
+  },
+  "dimensions": {
+   "length": 6.0,
+   "width": 4.0,
+   "height": 3.0,
+   "unit": "inches"
+  }
+ },
+ "images": {
+  "main": "https://example.com/images/spr-main.jpg",
+  "others": [
+   "https://example.com/images/spr-2.jpg",
+   "https://example.com/images/spr-3.jpg"
+  ]
+ },
+ "compliance": {
+  "country_of_origin": "CN"
+ },
+ "offer": {
+  "skip_offer": true
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "_说明": "每阶段单价表(预算闸用),单位=紫鸟积分/次。",
+ "unit": "紫鸟积分",
+ "catalog": 1,
+ "schema": 1,
+ "search_product_types": 1,
+ "classify": 2,
+ "preview": 1,
+ "put": 1,
+ "readback": 2,
+ "delete": 1,
+ "free_channels": [
+  "spapi_direct",
+  "flatfile"
+ ]
+}

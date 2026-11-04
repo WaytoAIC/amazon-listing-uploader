@@ -1,0 +1,164 @@
+{
+ "_说明": "属性分层:属性类别 → 允许的来源层 → 缺了怎么办。",
+ "类别": {
+  "A_合规硬项": {
+   "说明": "认证/危险品/电池/年龄安全/产品标识——错填是封号级风险。只允许 T0 店铺常量、T1 事实、或 T4 里的『保守值』(不适用/否/无);AI 不得填肯定性值。必填却只能填肯定性值 → 该条拦住(缺项=人填),不拦整批。",
+   "属性": [
+    "supplier_declared_dg_hz_regulation",
+    "batteries_required",
+    "batteries_included",
+    "required_product_compliance_certificate",
+    "regulatory_compliance_certification",
+    "safety_warning",
+    "age_range_description",
+    "is_expiration_dated_product",
+    "pesticide_marking",
+    "fcc_radio_frequency_emission_compliance",
+    "california_proposition_65",
+    "externally_assigned_product_identifier",
+    "merchant_suggested_asin",
+    "supplier_declared_has_product_identifier_exemption",
+    "hazmat",
+    "ghs"
+   ],
+   "保守值": [
+    "not_applicable",
+    "Not Applicable",
+    "no",
+    "No",
+    "false",
+    "None",
+    "Unknown",
+    "Does Not Apply",
+    "Adult",
+    "adult",
+    "All Ages"
+   ],
+   "允许层": [
+    "T0",
+    "T1",
+    "T4"
+   ]
+  },
+  "B_实物物性": {
+   "说明": "材质/尺寸/重量/颜色/闭合方式/件数/包含件——最终必须实测。来源顺序:T1 自有实测 → T3 对标借用(估) → T4 AI 推断(估) → 空。估值允许建品(可改),但记入置信账并进缺项『待实测』;发货前(FBA 费用按包装)必须用实测回填 PATCH。",
+   "属性": [
+    "material",
+    "fabric_type",
+    "color",
+    "size",
+    "item_length_width_height",
+    "item_length_width",
+    "item_width_height",
+    "item_dimensions",
+    "item_weight",
+    "item_package_dimensions",
+    "item_package_weight",
+    "closure",
+    "number_of_items",
+    "number_of_pieces",
+    "number_of_boxes",
+    "item_package_quantity",
+    "unit_count",
+    "capacity",
+    "included_components",
+    "item_shape",
+    "pattern",
+    "style",
+    "scent",
+    "bottle_type",
+    "power_source_type",
+    "voltage",
+    "wattage",
+    "item_thickness",
+    "item_diameter"
+   ],
+   "允许层": [
+    "T0",
+    "T1",
+    "T3",
+    "T4"
+   ]
+  },
+  "C_申报与文案式属性": {
+   "说明": "进口申报/保修说明/护理说明/场合/用途/人群——低风险、可随时改。来源:T1 → T4 AI 按品类常规默认(标 default)。缺了允许空着(非必填)或默认(必填)。",
+   "属性": [
+    "import_designation",
+    "warranty_description",
+    "care_instructions",
+    "occasion_type",
+    "special_feature",
+    "target_gender",
+    "department",
+    "theme",
+    "recommended_uses_for_product",
+    "specific_uses_for_product",
+    "part_number",
+    "model_number",
+    "model_name",
+    "manufacturer",
+    "item_type_keyword",
+    "generic_keyword"
+   ],
+   "允许层": [
+    "T0",
+    "T1",
+    "T2",
+    "T4"
+   ]
+  },
+  "D_文案": {
+   "说明": "标题/五点/描述/ST/Highlights——T2 AI 生成,红线词与长度闸,建品前人审汇总表。缺了不存在(生成失败=整条失败)。",
+   "属性": [
+    "item_name",
+    "bullet_point",
+    "product_description",
+    "generic_keyword",
+    "item_highlights"
+   ],
+   "允许层": [
+    "T2"
+   ]
+  },
+  "E_报价与物流": {
+   "说明": "售价/库存/发货渠道/运费模板——只来自用户提供(T1)和店铺常量(T0),AI 永不填。缺售价 → skip_offer 只建品不售,不猜价。",
+   "属性": [
+    "purchasable_offer",
+    "list_price",
+    "fulfillment_availability",
+    "merchant_shipping_group",
+    "condition_type",
+    "skip_offer"
+   ],
+   "允许层": [
+    "T0",
+    "T1"
+   ]
+  },
+  "F_图片": {
+   "说明": "只收自有资产(实拍/自家在售 ASIN 图,T1)经图床成公网 URL。缺了=不写 images 段,可建品但不满足五项齐;竞品图永不入。例外:AI 临时图可用于解除搜索压制,images.ai_temporary=true、provenance 记 T4,不得开售,实拍到货必须替换。",
+   "属性": [
+    "main_product_image_locator",
+    "other_product_image_locator_1",
+    "other_product_image_locator_2",
+    "other_product_image_locator_3",
+    "other_product_image_locator_4",
+    "other_product_image_locator_5",
+    "other_product_image_locator_6",
+    "other_product_image_locator_7",
+    "other_product_image_locator_8"
+   ],
+   "允许层": [
+    "T1"
+   ]
+  }
+ },
+ "未归类属性默认按": "B_实物物性",
+ "缺项处置": {
+  "非必填": "空着不填(亚马逊只提示不拦)",
+  "必填_可估": "按类别允许的来源层估,写置信账,进缺项『待实测/待核』,不拦",
+  "必填_不可估": "该条拦在 put 前(状态.json blocked),其它条照走;人填后 --refill 再进",
+  "预览ERROR": "该条拦住,issue 原文进状态.json;WARNING 放行并记录"
+ },
+ "_允许层说明": "T0=店铺/类型常量,T1=事实,T2=文案,T3=同类竞品借用,T4=推断。"
+}

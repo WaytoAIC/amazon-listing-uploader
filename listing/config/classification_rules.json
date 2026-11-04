@@ -1,0 +1,122 @@
+{
+ "_说明": "产品类型规则库:official=亚马逊官方口径;judgement=裁决规则;decide=自动放行阈值;mappings=已确认的 词→类型,命中不花积分。mappings 只经 listing.cli rules add/learn 写。",
+ "version": 1,
+ "official": [
+  {
+   "id": "A1",
+   "rule": "searchDefinitionsProductTypes 传 itemName(标题)给高置信度类型推荐;标题加描述更细",
+   "source": "https://developer-docs.amazon.com/sp-api/docs/listings-apis-faq",
+   "as_of": "2026-11-04"
+  },
+  {
+   "id": "A2",
+   "rule": "亚马逊处理时评估 listing,与所选类型不符会切到它推荐的类型,新类型的必填可能随之报缺",
+   "source": "https://developer-docs.amazon.com/sp-api/docs/listings-apis-faq",
+   "as_of": "2026-11-04"
+  },
+  {
+   "id": "A3",
+   "rule": "item_type_keyword 用于把新 ASIN 放进目录图,取最具体且准确的词;US schema 里枚举值带前台类目路径",
+   "source": "https://developer-docs.amazon.com/sp-api/docs/get-recommended-browse-nodes-or-item-type-keywords",
+   "as_of": "2026-11-04"
+  },
+  {
+   "id": "A4",
+   "rule": "searchCatalogItems 可按词取同类品的 productTypes/classifications/salesRanks/attributes,每页最多 20 条,官方未承诺排序",
+   "source": "https://developer-docs.amazon.com/sp-api/reference/searchcatalogitems",
+   "as_of": "2026-11-04"
+  },
+  {
+   "id": "A5",
+   "rule": "目录数据是多方 listing 协调后的结果,品牌方优先级最高;竞品类型是证据,不是定论",
+   "source": "https://developer-docs.amazon.com/sp-api/docs/listings-apis-faq",
+   "as_of": "2026-11-04"
+  }
+ ],
+ "judgement": [
+  {
+   "id": "J1",
+   "rule": "按买家买它主要干什么判断,不按材质或工艺",
+   "example": "磁吸相框 → PICTURE_FRAME",
+   "status": "默认"
+  },
+  {
+   "id": "J2",
+   "rule": "有具体类型时不用宽泛类型;两路都指向宽泛类型且竞品 ≥80% 才放行,说明确实没有更具体的",
+   "example": "搅拌机替换杯不用 KITCHEN;Slinky 两路都是 TOYS_AND_GAMES 可放行",
+   "status": "默认"
+  },
+  {
+   "id": "J3",
+   "rule": "亚马逊推荐与竞品多数一致才高置信放行;竞品几乎全一致可中置信放行;其余停下给人选",
+   "example": "牧羊钩:推荐 WILDLIFE_FEEDER,竞品 20/20 STORAGE_HOOK",
+   "status": "默认"
+  },
+  {
+   "id": "J4",
+   "rule": "配件归属未定:是跟主机类型还是用配件自身类型,由人逐类确认",
+   "example": "搅拌机替换杯:亚马逊回读 FOOD_BLENDER,竞品多为 KITCHEN/PITCHER",
+   "status": "待定"
+  },
+  {
+   "id": "J5",
+   "rule": "只复刻类型、类目、属性结构;竞品文案和图片不进 listing",
+   "example": "",
+   "status": "红线"
+  },
+  {
+   "id": "J6",
+   "rule": "同款判断不进自动放行:实测只多解决 2-3/8 条,且各错 1 条",
+   "example": "Igloo 冷藏箱配件被判成 HARDWARE_HINGE",
+   "status": "默认"
+  }
+ ],
+ "decide": {
+  "min_competitors": 5,
+  "min_vote_share": 0.5,
+  "strong_vote_share": 0.9,
+  "generic_vote_share": 0.8
+ },
+ "generic_types": [
+  "PRODUCT",
+  "ACCESSORY",
+  "ACCESSORY_OR_PART_OR_SUPPLY",
+  "MISC_OTHER",
+  "HOME",
+  "KITCHEN",
+  "PET_SUPPLIES",
+  "GUILD_PET_SUPPLIES",
+  "TOYS_AND_GAMES",
+  "GUILD_TOYS_AND_GAMES",
+  "GUILD_ACCESSORIES",
+  "SPORTING_GOODS",
+  "OFFICE_PRODUCTS",
+  "BEAUTY",
+  "HEALTH_PERSONAL_CARE",
+  "OUTDOOR_LIVING",
+  "OUTDOOR_RECREATION_PRODUCT",
+  "BABY_PRODUCT",
+  "AUTO_ACCESSORY",
+  "CAR_PARTS_AND_ACCESSORIES",
+  "ART_SUPPLIES",
+  "ART_AND_CRAFT_SUPPLY",
+  "APPAREL",
+  "TOOLS",
+  "WHOLESALE_AND_INDUSTRIAL",
+  "PARTY_SUPPLIES",
+  "MEDICAL_SUPPLIES",
+  "FOOD_SERVICE_SUPPLY",
+  "CE_ACCESSORY",
+  "APPLIANCE_ACCESSORY",
+  "CONSUMER_ELECTRONICS",
+  "GROCERY",
+  "FOOD",
+  "HOME_FURNITURE_AND_DECOR",
+  "HOME_BED_AND_BATH",
+  "HOME_ORGANIZERS_AND_STORAGE",
+  "EDUCATIONAL_SUPPLIES",
+  "SCIENTIFIC_SUPPLIES"
+ ],
+ "mappings": [],
+ "_generic_说明": "宽泛类型:部门级或杂项类型,从亚马逊美国站类型全表人工挑出。只有亚马逊推荐和竞品都指向它、且竞品 ≥generic_vote_share 才中置信放行,其余给人选。"
+}

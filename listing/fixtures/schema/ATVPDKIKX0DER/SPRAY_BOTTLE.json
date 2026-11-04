@@ -1,0 +1,750 @@
+{
+ "required": [
+  "brand",
+  "bullet_point",
+  "country_of_origin",
+  "item_name",
+  "product_description",
+  "supplier_declared_dg_hz_regulation"
+ ],
+ "properties": {
+  "item_name": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "brand": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "manufacturer": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "item_type_keyword": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string",
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "string",
+        "enum": [
+         "tablecloths",
+         "spray-bottles"
+        ]
+       }
+      ]
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "supplier_declared_has_product_identifier_exemption": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "boolean"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "model_number": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "model_name": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "merchant_suggested_asin": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "bullet_point": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "product_description": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "generic_keyword": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "country_of_origin": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "supplier_declared_dg_hz_regulation": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "batteries_required": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "boolean"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "condition_type": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "material": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "color": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "size": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "style": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "pattern": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "scent": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "bottle_type": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "special_feature": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "included_components": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "item_package_quantity": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "number_of_items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "integer"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "number_of_packs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "unit_count": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "regulatory_compliance_certification": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "warranty_description": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "value"
+    ],
+    "properties": {
+     "value": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     },
+     "language_tag": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "main_product_image_locator": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_1": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_2": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_3": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_4": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_5": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_6": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_7": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "other_product_image_locator_8": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "media_location": {
+      "type": "string"
+     },
+     "marketplace_id": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

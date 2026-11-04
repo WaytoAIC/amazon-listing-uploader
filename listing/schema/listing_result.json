@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2019-09/schema",
+ "title": "listing_result — 自动上架模块输出契约(listing/ → 主系统)",
+ "type": "object",
+ "required": [
+  "product_id",
+  "sku",
+  "store",
+  "mode",
+  "ok",
+  "ts",
+  "run_dir"
+ ],
+ "properties": {
+  "product_id": {
+   "type": "string"
+  },
+  "sku": {
+   "type": "string"
+  },
+  "store": {
+   "type": "string"
+  },
+  "marketplace_id": {
+   "type": "string"
+  },
+  "mode": {
+   "enum": [
+    "local",
+    "preview",
+    "put",
+    "get",
+    "delete",
+    "flatfile"
+   ]
+  },
+  "status_note": {
+   "type": "string"
+  },
+  "ok": {
+   "type": "boolean",
+   "description": "preview/put: 无 ERROR 级 issue;get: 查到;delete: ACCEPTED"
+  },
+  "status": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "亚马逊返回 status,如 ACCEPTED / INVALID"
+  },
+  "asin": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "listing_status": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "description": "getListingsItem summaries[].status,如 BUYABLE/DISCOVERABLE"
+  },
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "local_errors": {
+   "type": "array"
+  },
+  "ts": {
+   "type": "string"
+  },
+  "run_dir": {
+   "type": "string",
+   "description": "原始请求/响应留档目录"
+  },
+  "state": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "批量引擎状态机状态(pending…live/blocked/failed/exported)"
+  },
+  "reason": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "放行/拦截原因"
+  },
+  "fnsku": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}
