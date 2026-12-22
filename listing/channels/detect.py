@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """能力探测:看这台机器上有什么通道、哪家店能走哪条,按优先级替店铺选好,用户不用手填 channel。
 
-只读,不花紫鸟积分:只调 zn-open-eco 的 capabilities / account / dhttp(紫鸟只对 http 代理调用扣积分,),
+只读,不花紫鸟积分:只调 ziniao-cli 的 capabilities / account / dhttp(紫鸟只对 http 代理调用扣积分),
 直连只看凭证配了没有(--verify 才换一次 LWA token,亚马逊不收费)。
 结果写 config/stores_detected.json(gitignore:店铺清单不进仓;只存店名/区域/通道,不存 sellerId 与店铺 ID)。
 
@@ -32,15 +32,15 @@ def _zn(args):
 def probe_ziniao():
     """→ {available, tested, note, stores:{店名: 区域}}。缺 CLI/没登录/没授权都是"不可用",不抛。"""
     out = {"available": False, "tested": True, "note": "", "stores": {}, "unauthorized": 0}
-    if not shutil.which("zn-open-eco"):
-        out["note"] = "没装 zn-open-eco"
+    if not shutil.which("ziniao-cli"):
+        out["note"] = "没装 ziniao-cli"
         return out
     from listing.channels import ziniao
     try:
-        p = subprocess.run(["zn-open-eco", "capabilities", "--json"], capture_output=True, text=True, timeout=ZN_TIMEOUT)
+        p = subprocess.run(["ziniao-cli", "capabilities", "--json"], capture_output=True, text=True, timeout=ZN_TIMEOUT)
         cap = json.loads(p.stdout or "{}")
         if not cap.get("remote_api"):
-            out["note"] = "zn-open-eco 没有远程 API 能力(未登录?)"
+            out["note"] = "ziniao-cli 没有远程 API 能力(未登录?)"
             return out
         for s in _zn(["account", "stores"]) or []:
             q = json.dumps({"account_id": int(s["store_id"]), "module": ziniao.MODULE})

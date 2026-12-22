@@ -1,38 +1,65 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""紫鸟 zn-open-eco 的 Amazon SP-API 代理薄封装,实现 base.Channel。
+"""紫鸟 ziniao-cli(≥1.3)的 Amazon SP-API 代理薄封装,实现 base.Channel。
 
 纪律:
 - 只读方法(search/get/definition/preview)直接调;写方法(put/delete)必须显式 confirm=True,
   且 confirm 只能由 CLI 在人确认后传入(宪法闸口:花钱/物理世界动作人审)。
 - 每次调用的请求+响应原样落 run_dir(付费查询必须留档);sellerId/店铺 ID 在留档里脱敏。
-- 店铺按名字精确解析(zn-open-eco account stores),sellerId 从 store-auths 取,禁止手填。
-- 调用前必须 `zn-open-eco capabilities --json` 可用;API Key 在 Keychain,不进仓。
+- 店铺按名字精确解析(ziniao-cli account stores),sellerId 从 store-auths 取,禁止手填。
+- 调用前必须 `ziniao-cli capabilities --json` 可用;API Key 由 ziniao-cli 自己加密存,不进仓。
+- 业务命令必须带任务会话(--session):每个进程首次调用时自动建一个并复用;
+  已有会话可用环境变量 ZINIAO_CLI_SESSION 传入。
 """
 import json
+import os
 import pathlib
 import subprocess
+import threading
 
 from listing.channels.base import ChannelError, summarize_issues  # noqa: F401  summarize_issues 旧路径兼容
 from listing.channels.spapi_common import DEFINITIONS, LISTINGS, SpApiBase  # noqa: F401
 
 MODULE = "amazon-sp-api"
 REGION_SITE = {"NA": "na", "EU": "eu", "FE": "fe"}
+CLI = "ziniao-cli"
+SESSION_CMDS = {"account", "http", "dhttp"}
+_session_id = None
+_session_lock = threading.Lock()
 
 
 class ZiniaoError(ChannelError):
     pass
 
 
+def _session():
+    """任务会话 ID:环境变量优先,否则本进程建一次并复用(多线程共用)。"""
+    global _session_id
+    with _session_lock:
+        if not _session_id:
+            _session_id = os.environ.get("ZINIAO_CLI_SESSION")
+        if not _session_id:
+            p = subprocess.run([CLI, "session", "start", "--agent", "other", "--summary", "amazon listing upload"],
+                               capture_output=True, text=True, timeout=60)
+            try:
+                _session_id = json.loads(p.stdout)["data"]["cli_session_id"]
+            except (ValueError, KeyError, TypeError):
+                raise ZiniaoError(f"{CLI} 建任务会话失败: {(p.stderr or p.stdout).strip()[:300]}")
+        return _session_id
+
+
 def _run(args, timeout=180):
-    p = subprocess.run(["zn-open-eco", *args], capture_output=True, text=True, timeout=timeout)
+    cmd = [CLI, *args]
+    if args[0] in SESSION_CMDS:
+        cmd += ["--session", _session()]
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     out = p.stdout.strip()
     if p.returncode != 0 and not out:
-        raise ZiniaoError(f"zn-open-eco {' '.join(args[:2])} 失败: {p.stderr.strip()[:400]}")
+        raise ZiniaoError(f"{CLI} {' '.join(args[:2])} 失败: {p.stderr.strip()[:400]}")
     try:
         return json.loads(out) if out else {}
     except json.JSONDecodeError:
-        raise ZiniaoError(f"zn-open-eco 返回非 JSON: {out[:300]} | stderr={p.stderr.strip()[:200]}")
+        raise ZiniaoError(f"{CLI} 返回非 JSON: {out[:300]} | stderr={p.stderr.strip()[:200]}")
 
 
 def _unwrap(d):
@@ -68,7 +95,7 @@ def store_auth(store_id):
 
 
 class SpApi(SpApiBase):
-    """一家店一个实例。run_dir 给了就逐次留档。凭证在 Keychain(zn-open-eco 自取),credentials 不用。"""
+    """一家店一个实例。run_dir 给了就逐次留档。凭证由 ziniao-cli 自取,credentials 不用。"""
     name = "ziniao"
     tested = True
 

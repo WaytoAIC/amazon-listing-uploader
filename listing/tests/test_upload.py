@@ -297,11 +297,30 @@ def _auth(region="NA"):
 
 
 def test_probe_ziniao_lists_only_authorized(monkeypatch):
-    monkeypatch.setattr(detect.shutil, "which", lambda x: "/bin/zn-open-eco")
+    monkeypatch.setattr(detect.shutil, "which", lambda x: "/bin/ziniao-cli")
     monkeypatch.setattr(detect.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0, '{"remote_api": true}', ""))
     monkeypatch.setattr(detect, "_zn", _zn_fake([{"store_id": 1, "store_name": "甲"}, {"store_id": 2, "store_name": "乙"}], {1: [_auth("EU")]}))
     p = detect.probe_ziniao()
     assert p["available"] and p["stores"] == {"甲": "EU"} and p["unauthorized"] == 1
+
+
+def test_ziniao_session_started_once_and_only_on_business_calls(monkeypatch):
+    from listing.channels import ziniao
+    calls = []
+
+    def fake(cmd, **k):
+        calls.append(cmd)
+        out = '{"data": {"cli_session_id": "S1"}}' if cmd[1] == "session" else '{"code": 200, "error_code": 0, "data": []}'
+        return subprocess.CompletedProcess(cmd, 0, out, "")
+    monkeypatch.delenv("ZINIAO_CLI_SESSION", raising=False)
+    monkeypatch.setattr(ziniao, "_session_id", None)
+    monkeypatch.setattr(ziniao.subprocess, "run", fake)
+    ziniao._run(["capabilities", "--json"])
+    ziniao._run(["account", "stores"])
+    ziniao._run(["http", "GET", "/x"])
+    assert [c[1] for c in calls] == ["capabilities", "session", "account", "http"]
+    assert "--session" not in calls[0]
+    assert all(c[-2:] == ["--session", "S1"] for c in calls[2:])
 
 
 def test_probe_ziniao_not_installed(monkeypatch):

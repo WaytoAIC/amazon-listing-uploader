@@ -27,7 +27,7 @@ Never invent the `--yes` text. Never write to a store without the user's confirm
 
 | Channel | Needs | Check |
 |---|---|---|
-| Ziniao proxy | `zn-open-eco` installed and logged in, store authorised for `amazon-sp-api` | `listing.cli detect` |
+| Ziniao proxy | `ziniao-cli` 1.3 or later installed and logged in (`npm install -g @ziniao-open/cli`), store authorised for `amazon-sp-api` | `listing.cli detect` |
 | Direct SP-API | `~/.config/listing/spapi.json` or `SPAPI_*` env vars with LWA credentials, refresh token and seller id | `listing.cli detect --verify` |
 | xlsx | `openpyxl` | Align columns with the current category template before uploading |
 

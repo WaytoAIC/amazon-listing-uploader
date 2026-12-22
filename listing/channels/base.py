@@ -5,7 +5,7 @@
 纪律(不变量 §0):
 - 写方法(put_listing / delete_listing)必须显式 confirm=True,否则抛 ChannelError,不发请求。
 - 付费调用的请求+响应由各实现落 run_dir(sellerId/店铺 ID 脱敏、600)。
-- 凭证只经 credentials 对象进来;紫鸟实现的凭证在 Keychain,由 zn-open-eco 自取,credentials 可为 None。
+- 凭证只经 credentials 对象进来;紫鸟实现的凭证由 ziniao-cli 自取,credentials 可为 None。
 """
 import abc
 import copy
